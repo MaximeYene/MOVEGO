@@ -16,6 +16,7 @@ import {
   Alert,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router'; // <-- 1. IMPORTER LE ROUTEUR
 
 type FormData = {
   firstName: string;
@@ -31,7 +32,7 @@ export default function AuthScreen() {
     firstName: '',
     lastName: '',
     phoneNumber: '',
-    countryCode: '+225', // customise par défaut si besoin
+    countryCode: '+237',
     acceptTerms: false,
   });
   const [submitting, setSubmitting] = useState(false);
@@ -85,6 +86,7 @@ export default function AuthScreen() {
           phone: `${formData.countryCode} ${numericPhone}`,
         });
         Alert.alert('Connexion', 'Code de vérification envoyé par SMS.');
+        router.push('/livraison'); // <-- 2. NAVIGUER APRÈS CONNEXION
       } else {
         console.log('Inscription avec:', {
           firstName: formData.firstName,
@@ -93,6 +95,7 @@ export default function AuthScreen() {
           terms: formData.acceptTerms,
         });
         Alert.alert('Inscription', 'Compte créé. Vérifiez le SMS reçu.');
+        router.push('/livraison'); // <-- 2. NAVIGUER APRÈS INSCRIPTION
       }
     } catch (e) {
       Alert.alert('Oups', "Une erreur est survenue. Veuillez réessayer.");
@@ -222,7 +225,7 @@ export default function AuthScreen() {
                     style={[styles.countryCodeInput]}
                     value={formData.countryCode}
                     onChangeText={(t) => handleInputChange('countryCode', t)}
-                    placeholder="+225"
+                    placeholder="+237"
                     keyboardType="phone-pad"
                     accessibilityLabel="Indicatif pays"
                     maxLength={5}
@@ -319,6 +322,8 @@ export default function AuthScreen() {
     </LinearGradient>
   );
 }
+
+// ... Le reste du fichier (LabeledInput et styles) reste inchangé ...
 
 function LabeledInput(props: {
   label: string;
