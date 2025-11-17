@@ -1,3 +1,4 @@
+/* eslint-disable import/no-duplicates */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client"
 
@@ -8,6 +9,7 @@ import { DestinationStep } from "./steps/DestinationStep"
 import { DeliveryTypeStep } from "./steps/DeliveryTypeStep"
 import { PickupLocationStep } from "./steps/PickupLocationStep"
 import { ConfirmationStep } from "./steps/ConfirmationStep"
+import React from "react"
 
 const { width } = Dimensions.get("window")
 

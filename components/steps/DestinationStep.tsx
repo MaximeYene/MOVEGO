@@ -1,6 +1,8 @@
+/* eslint-disable import/no-duplicates */
 /* eslint-disable react/no-unescaped-entities */
 "use client"
 
+import React from "react"
 import { useState } from "react"
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native"
 
